@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Editorial Gallery Reel — Starter Template</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Optional: replace Vazirmatn with local Kalameh / Gramophone @font-face rules (see assets/fonts/README.md) */
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #14100d; font-family: "Vazirmatn", sans-serif; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #14100d; }
+      .scene-host { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; }
+    </style>
+  </head>
+  <body>
+    <!-- Set data-duration to exact ffprobe duration of your 1.0x narration audio -->
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="20.0"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="bg-stage" style="position:absolute;inset:0;background:#14100d;z-index:0;" data-layout-ignore></div>
+
+      <!-- Act 1 (0.00 - 10.50s): Hero Opening + Cutout Portrait Bay -->
+      <div
+        id="act1_intro"
+        class="clip scene-host"
+        data-composition-id="act1_intro"
+        data-composition-src="compositions/act1_intro.html"
+        data-start="0"
+        data-duration="10.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 1;"
+      ></div>
+
+      <!-- Act 2 (10.00 - 20.00s): Diptych + Panoramic Rail / Framed Video Bay -->
+      <div
+        id="act2_gallery"
+        class="clip scene-host"
+        data-composition-id="act2_gallery"
+        data-composition-src="compositions/act2_gallery.html"
+        data-start="10.0"
+        data-duration="10.0"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 2;"
+      ></div>
+
+      <!-- Continuous Warm Museum Film Grade & Soft Vignette -->
+      <div
+        id="film-grade"
+        class="clip scene-host"
+        data-composition-id="film-grade"
+        data-composition-src="compositions/film-grade.html"
+        data-start="0"
+        data-duration="20.0"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 20; pointer-events: none;"
+      ></div>
+
+      <!-- Uncomment once you place your 1.0x narration file in template/assets/audio/narration.m4a
+      <audio
+        id="narration-full"
+        class="clip"
+        src="assets/audio/narration.m4a"
+        data-start="0"
+        data-duration="20.0"
+        data-track-index="3"
+        data-volume="1"
+      ></audio>
+      -->
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 20.0 }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

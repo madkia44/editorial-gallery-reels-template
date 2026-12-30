@@ -1,0 +1,66 @@
+{
+  "project": {
+    "slug": "example-cinema-episode",
+    "title": "عنوان اپیزود نمونه",
+    "canvas": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30
+    },
+    "audio": {
+      "narrationFile": "assets/audio/narration.m4a",
+      "speed": 1.0,
+      "backgroundMusic": false
+    }
+  },
+  "brand": {
+    "name": "Filmzi",
+    "logoPng": "assets/brand/brand_logo.png",
+    "wallBaseJpg": "assets/brand/wall_plaster_base.jpg",
+    "wallTintHex": "#6A4B73",
+    "wallTintStrength": 0.24,
+    "embossStrength": 0.14,
+    "diegeticAccentNote": "Keep one subtle matte dark-plum object naturally integrated per sequence (notebook, vinyl label, bookmark, velvet curtain)."
+  },
+  "typography": {
+    "primaryFont": "Kalameh",
+    "secondaryFont": "Gramophone",
+    "direction": "rtl",
+    "spokenSubtitles": false
+  },
+  "realMedia": {
+    "posters": [
+      { "slug": "example_film_1", "titleFa": "نام فیلم اول", "year": "۱۹۹۲", "imdbId": "tt0105695" },
+      { "slug": "example_film_2", "titleFa": "نام فیلم دوم", "year": "۲۰۰۴", "imdbId": "tt0405159" }
+    ],
+    "people": [
+      { "slug": "person_1", "nameFa": "نام شخص اول", "imdbId": "nm0247762" }
+    ],
+    "videoClips": [
+      {
+        "id": "vid-doc-1",
+        "source": "raw_media/documentary.mp4",
+        "startSec": 120.0,
+        "durationSec": 6.5,
+        "crop": "850:384:0:0",
+        "output": "template/assets/videos/clip_doc_1.mp4"
+      }
+    ]
+  },
+  "acts": [
+    {
+      "id": "act1_intro",
+      "file": "compositions/act1_intro.html",
+      "start": 0.0,
+      "duration": 15.0,
+      "bays": ["Opening Hero Frame", "Subject Cutout + Editorial Title"]
+    },
+    {
+      "id": "act2_gallery",
+      "file": "compositions/act2_gallery.html",
+      "start": 14.5,
+      "duration": 15.5,
+      "bays": ["Diptych Pair", "Live Framed Video", "Panoramic Multi-Poster Rail"]
+    }
+  ]
+}

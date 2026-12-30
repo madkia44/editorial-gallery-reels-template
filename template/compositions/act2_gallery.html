@@ -1,0 +1,158 @@
+<template>
+  <link rel="stylesheet" href="styles/gallery-system.css" />
+  <style>
+    #root { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; background: transparent; direction: rtl; }
+    .act2-shell { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; background: #1c1510; clip-path: inset(0 0 0 100%); will-change: clip-path; }
+    .hall-wall-strip { width: 5100px; }
+    .hall-bays { position: absolute; top: 0; left: 0; width: 3600px; height: 1920px; will-change: transform; }
+    .pilaster-layer { width: 4000px; }
+    .placeholder-art {
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 42%, #3f2f3c 0%, #1d1417 75%);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(251, 242, 228, 0.35); font-size: 34px; text-align: center; padding: 24px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="act2_gallery" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div class="act2-shell" id="a2Shell">
+      <div class="hall-wall-strip" id="a2Wall">
+        <div class="wall-panel"><img src="assets/plates/bg_gallery_wall_wide.jpg" alt="" /></div>
+        <div class="wall-panel mirrored"><img src="assets/plates/bg_gallery_wall_wide.jpg" alt="" /></div>
+        <div class="wall-panel"><img src="assets/plates/bg_gallery_wall_wide.jpg" alt="" /></div>
+      </div>
+
+      <div class="hall-bays" id="a2Bays">
+        <!-- BAY 1: Non-Overlapping Museum Diptych (Zero Plaque Clipping!) -->
+        <div class="gallery-bay" style="left: 0px;">
+          <div class="sconce-pool"></div>
+          <div class="wall-molding"></div>
+
+          <div class="ed-head center">
+            <div class="kicker-wrap"><div class="kicker" id="a2K1">نمونه دیپتیک بدون هم‌پوشانی</div></div>
+            <div class="hero-rule" id="a2R1"></div>
+            <div class="hero-word-clip"><div class="hero-word" id="a2W1">گالری آثار</div></div>
+          </div>
+
+          <div class="museum-frame hero-frame" id="a2F1a">
+            <div class="frame-brass-liner"><div class="frame-mat">
+              <div class="frame-aperture">
+                <div class="placeholder-art">پوستر یا عکس اصلی اول</div>
+                <div class="frame-glass"></div>
+              </div>
+              <div class="frame-plaque"><span class="plaque-title">قاب اول</span><span class="plaque-meta">۱۹۹۲</span></div>
+            </div></div>
+          </div>
+
+          <div class="museum-frame twin-right" id="a2F1b" style="opacity: 0;">
+            <div class="frame-brass-liner"><div class="frame-mat">
+              <div class="frame-aperture">
+                <div class="placeholder-art">عکس یا پوستر دوم</div>
+                <div class="frame-glass"></div>
+              </div>
+              <div class="frame-plaque"><span class="plaque-title" style="font-size: 42px;">قاب دوم</span><span class="plaque-meta" style="font-size: 38px;">۲۰۰۴</span></div>
+            </div></div>
+          </div>
+        </div>
+
+        <!-- BAY 2: Widescreen Live Video Frame Example -->
+        <div class="gallery-bay" style="left: 1160px;">
+          <div class="sconce-pool"></div>
+          <div class="wall-molding"></div>
+
+          <div class="ed-head center">
+            <div class="kicker-wrap"><div class="kicker" id="a2K2">مستند یا اجرای زنده</div></div>
+            <div class="hero-rule" id="a2R2"></div>
+            <div class="hero-word-clip"><div class="hero-word" id="a2W2">ویدئو داخل قاب</div></div>
+          </div>
+
+          <div class="museum-frame video-frame-16x9" id="a2F2">
+            <div class="frame-brass-liner"><div class="frame-mat">
+              <div class="frame-aperture">
+                <!-- Replace with live local <video>:
+                <video id="vid-sample-1" class="art-video" src="assets/videos/clip_doc_1.mp4" data-start="5.2" data-duration="4.6" data-hf-media-start-basis="local" muted playsinline></video>
+                -->
+                <div class="placeholder-art">محل پخش ویدئوی زنده (16:9 بدون زیرنویس)</div>
+                <div class="frame-glass"></div>
+              </div>
+              <div class="frame-plaque"><span class="plaque-title">سکانس مستند</span><span class="plaque-meta">۲۰۰۳</span></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pilaster-layer" id="a2Pilaster">
+        <div class="gallery-pilaster" style="left: 1120px;"></div>
+      </div>
+    </div>
+
+    <!-- Pixel-locked Ebony Bezel Wipe Cover (0.00 - 0.46s ONLY) -->
+    <div class="ebony-wipe" id="a2WipeIn"></div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="act2_gallery"]');
+      const tl = gsap.timeline({ paused: true });
+      const q = (s) => root.querySelector(s);
+
+      const shell = q('#a2Shell'), wipeIn = q('#a2WipeIn');
+      const wall = q('#a2Wall'), bays = q('#a2Bays'), pilaster = q('#a2Pilaster');
+
+      // Pixel-locked entry bezel sweep over Act 1 (0.00 - 0.46s)
+      const wIn = { p: 0 };
+      function syncIn() {
+        const p = wIn.p;
+        if (p <= 0.0005) { shell.style.clipPath = 'inset(0 0 0 100%)'; wipeIn.style.display = 'none'; }
+        else if (p >= 0.9995) { shell.style.clipPath = 'inset(0 0 0 0%)'; wipeIn.style.display = 'none'; }
+        else {
+          const leftPx = 1080 - p * 1224;
+          const seamPx = Math.max(0, Math.min(1080, leftPx + 72));
+          shell.style.clipPath = `inset(0 0 0 ${((seamPx / 1080) * 100).toFixed(3)}%)`;
+          wipeIn.style.display = 'block';
+          wipeIn.style.transform = `translate3d(${leftPx.toFixed(2)}px, 0, 0)`;
+        }
+      }
+      syncIn();
+      tl.to(wIn, { p: 1, duration: 0.46, ease: 'power2.inOut', onUpdate: syncIn }, 0);
+
+      gsap.set([wall, bays, pilaster], { x: 0 });
+      gsap.set([q('#a2K1'), q('#a2K2')], { y: 40, opacity: 0 });
+      gsap.set([q('#a2R1'), q('#a2R2')], { scaleX: 0 });
+      gsap.set([q('#a2W1'), q('#a2W2')], { y: 115, clipPath: 'inset(0 0 100% 0)' });
+      gsap.set(q('#a2F1a'), { scale: 1.03, y: 14 });
+      gsap.set(q('#a2F1b'), { x: 240, y: 60, rotation: 4, scale: 0.94, opacity: 0 });
+      gsap.set(q('#a2F2'), { scale: 1.03, y: 14 });
+
+      // Bay 1: Single Hero -> Clean Non-Overlapping Diptych (x:-235, y:-115, scale:0.61)
+      tl.to(wall, { x: -36, duration: 5.0, ease: 'none' }, 0);
+      tl.to(bays, { x: -42, duration: 5.0, ease: 'none' }, 0);
+      tl.to(pilaster, { x: -48, duration: 5.0, ease: 'none' }, 0);
+      tl.to(q('#a2W1'), { y: 0, clipPath: 'inset(0 0 0% 0)', duration: 0.54, ease: 'power3.out' }, 0.40);
+      tl.to(q('#a2R1'), { scaleX: 1, duration: 0.42, ease: 'power3.out' }, 0.54);
+      tl.to(q('#a2K1'), { y: 0, opacity: 1, duration: 0.40, ease: 'power3.out' }, 0.60);
+      tl.to(q('#a2F1a'), { scale: 0.96, y: 0, duration: 2.0, ease: 'sine.out' }, 0.25);
+
+      // Diptych split at local 2.40s
+      tl.to(q('#a2F1a'), { x: -235, y: -115, scale: 0.61, rotation: -1.6, duration: 1.00, ease: 'power3.inOut' }, 2.40);
+      tl.to(q('#a2F1b'), { opacity: 1, duration: 0.26, ease: 'power1.out' }, 2.52);
+      tl.to(q('#a2F1b'), { x: 0, y: 0, rotation: 1.6, scale: 0.98, duration: 1.05, ease: 'power3.out' }, 2.52);
+
+      // Pan -> Bay 2 (Widescreen Video Frame)
+      tl.to(wall, { x: -974, duration: 0.64, ease: 'power3.inOut' }, 5.0);
+      tl.to(bays, { x: -1160, duration: 0.64, ease: 'power3.inOut' }, 5.0);
+      tl.to(pilaster, { x: -1322, duration: 0.64, ease: 'power3.inOut' }, 5.0);
+      tl.to(wall, { x: -1010, duration: 4.35, ease: 'none' }, 5.64);
+      tl.to(bays, { x: -1202, duration: 4.35, ease: 'none' }, 5.64);
+
+      tl.to(q('#a2W2'), { y: 0, clipPath: 'inset(0 0 0% 0)', duration: 0.54, ease: 'power3.out' }, 5.45);
+      tl.to(q('#a2R2'), { scaleX: 1, duration: 0.42, ease: 'power3.out' }, 5.59);
+      tl.to(q('#a2K2'), { y: 0, opacity: 1, duration: 0.40, ease: 'power3.out' }, 5.65);
+      tl.to(q('#a2F2'), { scale: 0.96, y: 0, duration: 3.8, ease: 'sine.out' }, 5.40);
+
+      tl.to({}, { duration: 0.01 }, 9.99);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["act2_gallery"] = tl;
+    })();
+  </script>
+</template>

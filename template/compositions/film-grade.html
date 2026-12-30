@@ -1,0 +1,40 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .warm-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse 66% 58% at 50% 45%,
+        rgba(0, 0, 0, 0) 48%,
+        rgba(14, 9, 10, 0.36) 86%,
+        rgba(8, 5, 6, 0.62) 100%
+      );
+    }
+    .subtle-warm-wash {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 224, 185, 0.04) 0%, rgba(25, 14, 24, 0.06) 100%);
+      mix-blend-mode: soft-light;
+    }
+  </style>
+  <div id="root" data-composition-id="film-grade" data-width="1080" data-height="1920" data-layout-ignore>
+    <div class="subtle-warm-wash"></div>
+    <div class="warm-vignette"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 20.0 }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["film-grade"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,141 @@
+<template>
+  <link rel="stylesheet" href="styles/gallery-system.css" />
+  <style>
+    #root { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; background: #1c1510; direction: rtl; }
+    .hall-viewport { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; }
+    .hall-wall-strip { width: 3400px; }
+    .hall-bays { position: absolute; top: 0; left: 0; width: 2600px; height: 1920px; will-change: transform; }
+    .pilaster-layer { width: 2800px; }
+    .placeholder-art {
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 42%, #4a3525 0%, #24170f 75%);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(251, 242, 228, 0.35); font-size: 38px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="act1_intro" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div class="hall-viewport">
+      <!-- Continuous Brand-Tinted Embossed Plaster Wall (0.84x parallax) -->
+      <div class="hall-wall-strip" id="a1Wall">
+        <div class="wall-panel"><img src="assets/plates/bg_gallery_wall_wide.jpg" alt="" /></div>
+        <div class="wall-panel mirrored"><img src="assets/plates/bg_gallery_wall_wide.jpg" alt="" /></div>
+      </div>
+
+      <!-- 2 Continuous Gallery Bays (1.00x world motion) -->
+      <div class="hall-bays" id="a1Bays">
+
+        <!-- BAY 1 (x=0): Hero Opening Frame -->
+        <div class="gallery-bay" style="left: 0px;">
+          <div class="sconce-pool"></div>
+          <div class="wall-molding"></div>
+
+          <div class="ed-head center">
+            <div class="kicker-wrap"><div class="kicker" id="a1K1">زیرعنوان کوتاه اپیزود</div></div>
+            <div class="hero-rule" id="a1R1"></div>
+            <div class="hero-word-clip"><div class="hero-word" id="a1W1">عنوان اصلی</div></div>
+          </div>
+
+          <div class="museum-frame hero-frame" id="a1F1">
+            <div class="frame-brass-liner"><div class="frame-mat">
+              <div class="brand-corner-tab"></div>
+              <div class="frame-aperture">
+                <!-- Replace with: <img class="art-plate" id="a1Img1" src="assets/plates/opening.jpg" alt="" /> -->
+                <div class="placeholder-art">تصویر افتتاحیه</div>
+                <div class="frame-glass"></div>
+              </div>
+              <div class="frame-plaque">
+                <span class="plaque-title">نام اثر</span>
+                <span class="plaque-meta">۲۰۲۶</span>
+              </div>
+            </div></div>
+          </div>
+        </div>
+
+        <!-- BAY 2 (x=1160): Editorial Subject Cutout / Portrait Bay -->
+        <div class="gallery-bay" style="left: 1160px;">
+          <div class="sconce-pool"></div>
+          <div class="wall-molding"></div>
+
+          <div class="ed-head right">
+            <div class="kicker-wrap"><div class="kicker" id="a1K2">فصل نخست</div></div>
+            <div class="hero-rule" id="a1R2"></div>
+            <div class="hero-word-clip"><div class="hero-word" id="a1W2">روایت اصلی</div></div>
+          </div>
+
+          <div class="museum-frame hero-frame" id="a1F2">
+            <div class="frame-brass-liner"><div class="frame-mat">
+              <div class="frame-aperture">
+                <!-- Replace with real portrait or cutout-wide-wrap for PNG cutout -->
+                <div class="placeholder-art">پرتره یا سوژهٔ دوربری‌شده</div>
+                <div class="frame-glass"></div>
+              </div>
+              <div class="frame-plaque">
+                <span class="plaque-title">شخصیت اصلی</span>
+                <span class="plaque-meta">معرفی</span>
+              </div>
+            </div></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Carved Walnut Pilaster (1.14x parallax across bay seam) -->
+      <div class="pilaster-layer" id="a1Pilaster">
+        <div class="gallery-pilaster" style="left: 1120px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="act1_intro"]');
+      const tl = gsap.timeline({ paused: true });
+      const q = (s) => root.querySelector(s);
+
+      const wall = q('#a1Wall'), bays = q('#a1Bays'), pilaster = q('#a1Pilaster');
+
+      function initHead(k, r, w, mode) {
+        gsap.set(k, { y: 40, opacity: 0 });
+        gsap.set(r, { scaleX: 0 });
+        if (mode === 'up') gsap.set(w, { y: 115, clipPath: 'inset(0 0 100% 0)' });
+        else gsap.set(w, { x: 42, clipPath: 'inset(0 0 0 100%)' });
+      }
+      function animHead(k, r, w, t, mode) {
+        if (mode === 'up') tl.to(w, { y: 0, clipPath: 'inset(0 0 0% 0)', duration: 0.54, ease: 'power3.out' }, t);
+        else tl.to(w, { x: 0, clipPath: 'inset(0 0 0 0%)', duration: 0.54, ease: 'power3.out' }, t);
+        tl.to(r, { scaleX: 1, duration: 0.42, ease: 'power3.out' }, t + 0.14);
+        tl.to(k, { y: 0, opacity: 1, duration: 0.40, ease: 'power3.out' }, t + 0.20);
+      }
+
+      initHead(q('#a1K1'), q('#a1R1'), q('#a1W1'), 'up');
+      initHead(q('#a1K2'), q('#a1R2'), q('#a1W2'), 'slide');
+      gsap.set([wall, bays, pilaster], { x: 0 });
+      gsap.set(q('#a1F1'), { scale: 1.04, y: 16 });
+      gsap.set(q('#a1F2'), { scale: 1.03, y: 16 });
+
+      // Bay 1 drift + hero entrance
+      tl.to(wall, { x: -36, duration: 5.0, ease: 'none' }, 0);
+      tl.to(bays, { x: -42, duration: 5.0, ease: 'none' }, 0);
+      tl.to(pilaster, { x: -48, duration: 5.0, ease: 'none' }, 0);
+      animHead(q('#a1K1'), q('#a1R1'), q('#a1W1'), 0.45, 'up');
+      tl.to(q('#a1F1'), { scale: 0.96, y: 0, duration: 4.5, ease: 'sine.out' }, 0.2);
+
+      // Smooth Pilaster Pan -> Bay 2
+      tl.to(wall, { x: -974, duration: 0.64, ease: 'power3.inOut' }, 5.0);
+      tl.to(bays, { x: -1160, duration: 0.64, ease: 'power3.inOut' }, 5.0);
+      tl.to(pilaster, { x: -1322, duration: 0.64, ease: 'power3.inOut' }, 5.0);
+
+      // Bay 2 drift + entrance
+      tl.to(wall, { x: -1010, duration: 4.86, ease: 'none' }, 5.64);
+      tl.to(bays, { x: -1202, duration: 4.86, ease: 'none' }, 5.64);
+      tl.to(pilaster, { x: -1370, duration: 4.86, ease: 'none' }, 5.64);
+      animHead(q('#a1K2'), q('#a1R2'), q('#a1W2'), 5.45, 'slide');
+      tl.to(q('#a1F2'), { scale: 0.96, y: 0, duration: 4.5, ease: 'sine.out' }, 5.40);
+
+      tl.to({}, { duration: 0.01 }, 10.49);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["act1_intro"] = tl;
+    })();
+  </script>
+</template>

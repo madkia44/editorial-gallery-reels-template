@@ -1,0 +1,29 @@
+# Build & Render Outputs (keep repo lightweight!)
+renders/
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.wav
+*.mp3
+*.m4a
+
+# HyperFrames caches & snapshots
+.hyperframes/
+*_snaps/
+*_snaps*/
+*check*.json
+contact-sheet*.jpg
+
+# Raw / copyrighted per-episode working assets
+raw_media/
+scratch/
+
+# OS & Editor noise
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+node_modules/
